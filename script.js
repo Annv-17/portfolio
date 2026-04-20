@@ -1,27 +1,24 @@
-// 1. Переключение темной темы
+// Theme Toggle Logic
 const themeBtn = document.getElementById('theme-toggle');
 themeBtn.addEventListener('click', () => {
     document.body.classList.toggle('dark');
     themeBtn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
 });
 
-// 2. Валидация формы и анимация отправки
+// Form Submission Feedback
 const form = document.getElementById('contact-form');
-const status = document.getElementById('form-status');
+const statusMsg = document.getElementById('form-status');
 
 form.addEventListener('submit', (e) => {
     e.preventDefault();
-    
     const name = document.getElementById('name').value;
-    
-    // Простая имитация отправки
-    status.innerText = "Спасибо, " + name + "! Ваше сообщение отправлено.";
-    status.style.color = "green";
-    
+    statusMsg.style.display = "block";
+    statusMsg.innerText = `Thanks for reaching out, ${name}! I'll get back to you soon.`;
+    statusMsg.style.color = "#10b981";
     form.reset();
 });
 
-// 3. Анимация появления при скролле (Intersection Observer)
+// Scroll Reveal Animation for Cards
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -29,11 +26,11 @@ const observer = new IntersectionObserver((entries) => {
             entry.target.style.transform = "translateY(0)";
         }
     });
-});
+}, { threshold: 0.1 });
 
 document.querySelectorAll('.project-card').forEach(card => {
     card.style.opacity = 0;
-    card.style.transform = "translateY(20px)";
-    card.style.transition = "all 0.6s ease-out";
+    card.style.transform = "translateY(30px)";
+    card.style.transition = "all 0.8s ease-out";
     observer.observe(card);
 });
